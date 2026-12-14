@@ -106,14 +106,19 @@ No historical improvement figure is presented as a verified result. Without the 
 
 ## My Contribution
 
-- Collected, preprocessed, and aligned the stocks assigned to me to the team's shared format.
-- Co-designed and implemented the Walk-Forward Validation structure for time-series prediction evaluation with Minsung Lee.
+This was a four-student team project by Minsung Lee, Chanki Hong, Minju Choo, and Seokjun Lee. The [official paper record](https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12337990) lists five authors, including Ji-Young Woo.
+
+- Each student collected their assigned industry or stock data. I preprocessed my assigned data in Excel and helped consolidate the team's data.
+- I proposed clustering and time-series forecasting approaches to the team and built an initial Walk-Forward forecasting prototype that preserved temporal order.
+- I co-implemented the final prediction component incorporating synchronization information with Minsung Lee.
+- I wrote analysis-visualization code and contributed to the presentation deck, final review, and script check.
 
 Role boundaries:
 
-- Minsung Lee wrote the paper manuscript.
-- Seokjun Lee's publication role is **Co-author**.
-- Seokjun Lee does not claim sole design or implementation of K-Means, Random Forest, or the full project.
+- Minsung Lee wrote and presented the paper; my publication role is **Co-author**.
+- I do not claim sole design or implementation of K-Means, Random Forest, or the full project.
+- The public R code is not the complete paper pipeline, and the original data is unavailable here, so historical performance cannot be revalidated from this repository.
+- Teammate [minster0422's later reconstruction and research](https://github.com/minster0422/fx-industry-return-prediction) is separate from the shared 2025 study. I do not claim its later code or findings as my individual work.
 
 ## Limitations
 
