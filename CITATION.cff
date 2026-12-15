@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use or discuss this project, please cite the associated conference paper and acknowledge the team project."
+title: "Exchange-Rate Sensitivity and Industry Return Analysis"
+type: software
+authors:
+  - family-names: Lee
+    given-names: Seokjun
+  - family-names: Lee
+    given-names: Minsung
+  - family-names: Hong
+    given-names: Chanki
+  - family-names: Choo
+    given-names: Minju
+  - family-names: Woo
+    given-names: Jiyoung
+version: "0.2.0"
+date-released: "2026-12-16"
+url: "https://github.com/jun5007/exchange-rate-synchronization"
+preferred-citation:
+  type: conference-paper
+  title: "환율 민감도 기반 클러스터링과 동조지수를 이용한 산업별 월간 수익률 예측"
+  authors:
+    - family-names: Lee
+      given-names: Minsung
+    - family-names: Hong
+      given-names: Chanki
+    - family-names: Choo
+      given-names: Minju
+    - family-names: Lee
+      given-names: Seokjun
+    - family-names: Woo
+      given-names: Jiyoung
+  year: 2025
+  month: 7
+  collection-title: "한국컴퓨터정보학회 2025 하계학술대회 논문집"
+  volume: "33"
+  issue: "2"
+  start: "959"
+  end: "961"
+  url: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12337990"
