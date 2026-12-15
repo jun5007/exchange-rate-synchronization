@@ -1,0 +1,22 @@
+name: R syntax check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+      - name: Parse public R script
+        run: Rscript -e "invisible(parse(file = 'src/predict_monthly_returns.R')); cat('R syntax check passed\\n')"
