@@ -2,6 +2,10 @@
 
 # Forecasting Monthly Industry Returns with Exchange-Rate Sensitivity and Synchronization
 
+[Portfolio / 포트폴리오](https://jun5007.github.io/ko/) · [GitHub profile](https://github.com/jun5007)
+
+**Quick links / 빠른 탐색:** [Overview](#project-overview) · [My contributions](#my-contributions) · [Run](#run-the-public-r-script) · [Repository structure](#repository-structure)
+
 [![R syntax check](https://github.com/jun5007/exchange-rate-synchronization/actions/workflows/ci.yml/badge.svg)](https://github.com/jun5007/exchange-rate-synchronization/actions/workflows/ci.yml)
 
 > Spring 2025 · Four-person team project · Co-authored KSCI Summer Conference paper
