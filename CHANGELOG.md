@@ -1,5 +1,14 @@
 # Changelog
 
+## [Unreleased]
+
+### Added
+- Pooled comparison against zero and historical-mean predictions, a month-level bootstrap interval, and an optional seed argument.
+- Results of the public script on the retained original input, including the finding that the synchronization feature shows no measurable benefit.
+
+### Changed
+- The analysis script now stops with an instruction instead of installing packages by itself.
+
 ## [0.2.0] - 2026-12-16
 
 ### Added

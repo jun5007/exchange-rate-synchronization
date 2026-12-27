@@ -17,7 +17,7 @@
 | 원본 데이터 출처 및 재배포 권한 | 추가 확인 필요 |
 | 공개 R 스크립트 정적 검토 | 수행 기록 있음 |
 | CI R 구문 검사 | GitHub Actions에서 실행 |
-| 원본 데이터 기반 전체 실행 | 미검증 |
+| 원본 데이터로 공개 R 스크립트 실행 | 확인 (R 4.4.3, tidyverse 2.0.0, randomForest 4.7-1.2, 2026-12-27) |
 | 과거 예측 성능의 독립 재현 | 미검증 |
 
 ## 해석 시 주의
@@ -32,7 +32,8 @@
 
 ```bash
 Rscript requirements.R
-Rscript src/predict_monthly_returns.R
+Rscript src/predict_monthly_returns.R        # 시드 42
+Rscript src/predict_monthly_returns.R 7      # 다른 시드로 반복
 ```
 
 위 명령은 로컬 입력 파일이 준비되어 있고 데이터 사용 권한이 확인된 경우에만 실행합니다.

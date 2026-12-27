@@ -17,14 +17,16 @@
 pkgs <- c("tidyverse", "lubridate", "randomForest")
 inst <- pkgs[!(pkgs %in% installed.packages()[, "Package"])]
 if (length(inst)) {
-  install.packages(inst)
+  stop("필요한 패키지가 없습니다. 먼저 Rscript requirements.R 을 실행하세요: ", paste(inst, collapse = ", "))
 }
 
 library(tidyverse)
 library(lubridate)
 library(randomForest)
 
-set.seed(42)
+# 사용법: Rscript src/predict_monthly_returns.R [시드, 기본 42]
+base_seed <- as.integer(c(commandArgs(trailingOnly = TRUE), "42")[1])
+stopifnot("시드는 정수여야 합니다." = !is.na(base_seed))
 
 ############################################################
 # 1. 데이터 로딩과 입력 검증
@@ -346,7 +348,7 @@ for (industry_name in sort(unique(industry_m$산업))) {
       next
     }
 
-    fold_seed <- 42L + test_index
+    fold_seed <- base_seed + test_index
 
     predictions <- tibble(
       산업 = industry_name,
@@ -417,6 +419,60 @@ print(perf_all)
 
 cat("\n산업별 최근 최대 6개 예측 월 성능\n")
 print(perf_recent)
+
+############################################################
+# 7. 전체 산업을 합친 비교와 불확실성
+#
+# 같은 달의 산업 수익률은 함께 움직이므로 산업·월이 아니라 월을
+# 독립 단위로 보고 부트스트랩한다. zero는 "다음 달 수익률 0" 예측이다.
+############################################################
+
+pooled <- bind_rows(
+  result,
+  result %>% filter(model == "historical_mean") %>% mutate(model = "zero", pred = 0)
+)
+
+overall <- pooled %>%
+  group_by(model) %>%
+  summarise(
+    RMSE = sqrt(mean((pred - actual)^2)),
+    MAE = mean(abs(pred - actual)),
+    HitRate = if (first(model) == "zero") NA_real_ else mean(sign(pred) == sign(actual)),
+    n = n(),
+    n_month = n_distinct(yearmon),
+    .groups = "drop"
+  )
+
+monthly_mse <- pooled %>%
+  group_by(model, yearmon) %>%
+  summarise(mse = mean((pred - actual)^2), .groups = "drop") %>%
+  pivot_wider(names_from = model, values_from = mse)
+
+set.seed(base_seed)
+draws <- replicate(10000, sample(nrow(monthly_mse), replace = TRUE))
+comparison <- map_dfr(c("zero", "historical_mean", "rf_baseline"), function(base) {
+  difference <- apply(draws, 2, function(i) {
+    sqrt(mean(monthly_mse$rf_with_sync[i])) - sqrt(mean(monthly_mse[[base]][i]))
+  })
+  tibble(
+    model = "rf_with_sync",
+    baseline = base,
+    rmse_difference = sqrt(mean(monthly_mse$rf_with_sync)) - sqrt(mean(monthly_mse[[base]])),
+    ci95_low = unname(quantile(difference, 0.025)),
+    ci95_high = unname(quantile(difference, 0.975)),
+    months_better = sum(monthly_mse$rf_with_sync < monthly_mse[[base]]),
+    n_month = nrow(monthly_mse)
+  )
+})
+
+cat("\n전체 산업 합산 성능 (시드 ", base_seed, ")\n", sep = "")
+print(overall)
+cat("\n동조 피처 모델과의 RMSE 차이 (음수면 동조 피처 모델이 나음)\n")
+print(comparison)
+
+dir.create("outputs", showWarnings = FALSE)
+write_csv(overall, file.path("outputs", paste0("overall_seed", base_seed, ".csv")))
+write_csv(comparison, file.path("outputs", paste0("comparison_seed", base_seed, ".csv")))
 
 ############################################################
 # 7. 최근 예측 시각화
