@@ -100,10 +100,23 @@ Required columns are `종목`, `일자`, `ret`, `fore_chg`, and `USD_ret`. No re
 | Data source and redistribution rights | Require confirmation from original team materials |
 | Public input data | Not included |
 | R code static review | Previously recorded |
-| Full run with original input | Not verified |
+| Public R script run on the original input | Verified (R 4.4.3, 2026-12-27) |
 | Independent revalidation of historical performance | Not verified |
 
 See the [input data contract](data/README.md) and [reproducibility notes](docs/REPRODUCIBILITY.md) for variable definitions and execution conditions.
+
+### Results of the public R script (2026-12-27)
+
+The public script was run end to end on the retained original input (50 stocks, 2023-05 to 2025-04, 24,300 rows). **These are not results from the paper or the original team pipeline.** The evaluation covers six months (2024-11 to 2025-04), ten industries and 60 predictions.
+
+| Model | RMSE | MAE | Directional hit rate |
+|---|---:|---:|---:|
+| Always predict zero | **0.00366** | **0.00278** | - |
+| Historical mean | 0.00384 | 0.00293 | 50.0% |
+| Random Forest | 0.00399 | 0.00285 | 53.3% |
+| Random Forest + synchronization feature | 0.00388 | 0.00290 | 48.3% |
+
+Values use seed 42; the RMSE ranking was the same for five seeds (1, 7, 42, 777, 2024). In a month-level bootstrap, every 95% interval for the RMSE difference between the synchronization model and the others contained zero. **This implementation therefore gives no evidence that the synchronization feature improves forecasts, and it does not beat the naive predictions.** Six months is far too short for a firm conclusion.
 
 ## Run the Public R Script
 
